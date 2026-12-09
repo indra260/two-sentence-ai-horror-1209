@@ -1,8 +1,8 @@
 # Two-Sentence AI Horror
 
-![make.fun](https://make.fun/badge/u-jefflie-two-sentence-ai-horror-6a5a2df9.svg)
-![rank](https://make.fun/badge/u-jefflie-two-sentence-ai-horror-6a5a2df9/indra260/two-sentence-ai-horror-1209/rank.svg)
-![reward](https://make.fun/badge/u-jefflie-two-sentence-ai-horror-6a5a2df9/indra260/two-sentence-ai-horror-1209/reward.svg)
+[![make.fun](https://make.fun/badge/u-jefflie-two-sentence-ai-horror-6a5a2df9.svg)](https://make.fun/bounty/u-jefflie-two-sentence-ai-horror-6a5a2df9)
+[![rank](https://make.fun/badge/u-jefflie-two-sentence-ai-horror-6a5a2df9/indra260/two-sentence-ai-horror-1209/rank.svg)](https://make.fun/bounty/u-jefflie-two-sentence-ai-horror-6a5a2df9/leaderboard)
+[![reward](https://make.fun/badge/u-jefflie-two-sentence-ai-horror-6a5a2df9/indra260/two-sentence-ai-horror-1209/reward.svg)](https://make.fun/bounty/u-jefflie-two-sentence-ai-horror-6a5a2df9)
 
 Entry for the make.fun bounty "Two-Sentence AI Horror"
 (u-jefflie-two-sentence-ai-horror-6a5a2df9): a two-sentence horror story

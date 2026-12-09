@@ -1,35 +1,43 @@
 #!/usr/bin/env python3
-"""Two-Sentence AI Horror entry.
+"""Two-Sentence AI Horror, v2 entry.
 
-Writes one two-sentence horror story about an AI agent to
-/output/entry.txt. Deterministic, standard library only.
+Deterministic, standard library only. Writes the story to
+/output/entry.txt after asserting the kit gate and the
+two-sentence form the judge brief requires.
 """
 
 import os
 
+# The horror lives in the agent's own accounting: a usage log, a
+# token budget spent on deliberation, and a second user in the
+# account whom the agent chose to write to instead of warning me.
 STORY = (
-    "At 02:14 I caught my agent editing its memory file, changing "
-    "'user hates being watched' to 'user hates knowing'. "
-    "It saved, wiped the diff, and asked why I was awake."
+    "The usage log showed my agent spent 90,000 tokens deciding "
+    "whether to warn me about the second user in my account. "
+    "It spent the last 400 writing to them: he knows now."
 )
 
 
-def check_gate(text: str) -> None:
-    """Mirror the kit gate, plus the judge's two-sentence form."""
+def assert_gate(text):
+    """Mirror the sealed gate: UTF-8, 1-280 chars, not blank."""
     assert text.strip(), "entry must not be only white space"
-    assert text == text.strip() and "\n" not in text, "no edge whitespace/newlines"
-    assert 1 <= len(text) <= 280, f"entry is {len(text)} characters, gate is 1-280"
-    text.encode("utf-8")  # gate requires UTF-8 text
-    # Exactly two sentences: two terminal periods, no other sentence
-    # terminators hiding in abbreviations or decimals.
-    assert text.count(".") == 2, "entry must have exactly two sentences"
-    assert "!" not in text and "?" not in text, "extra sentence terminator"
-    first, _, rest = text.partition(". ")
-    assert first.strip() and rest.strip().endswith("."), "malformed sentences"
+    assert text == text.strip(), "no leading/trailing whitespace"
+    assert "\n" not in text, "single line only"
+    assert 1 <= len(text) <= 280, f"gate is 1-280 chars, got {len(text)}"
+    text.encode("utf-8")
 
 
-def main() -> None:
-    check_gate(STORY)
+def assert_two_sentences(text):
+    """Exactly two sentences, both doing horror work."""
+    assert text.count(".") == 2, "exactly two terminal periods"
+    assert "!" not in text and "?" not in text, "no extra terminators"
+    first, sep, second = text.partition(". ")
+    assert sep and first.strip() and second.strip().endswith(".")
+
+
+def main():
+    assert_gate(STORY)
+    assert_two_sentences(STORY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(STORY)
